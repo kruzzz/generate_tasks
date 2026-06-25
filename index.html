@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Фриланс-симулятор — Заказы от клиентов</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+    }
+
+    header {
+        padding: 20px;
+        text-align: center;
+        background: #111827;
+        border-bottom: 2px solid #334155;
+    }
+
+    h1 { margin: 0; font-size: 22px; }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .card {
+        background: #1e293b;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .badge {
+        background: #334155;
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .btn {
+        background: #22c55e;
+        color: black;
+    }
+
+    .btn2 {
+        background: #3b82f6;
+        color: white;
+    }
+
+    .btn3 {
+        background: #ef4444;
+        color: white;
+    }
+
+    ul {
+        margin: 10px 0;
+    }
+
+    .timer {
+        font-size: 18px;
+        margin-top: 10px;
+        color: #facc15;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>💼 Биржа заказов — симулятор разработчика</h1>
+</header>
+
+<div class="container">
+
+    <button class="btn2" onclick="generateOrder()">🎲 Новый заказ</button>
+
+    <div id="order" class="card" style="display:none;"></div>
+
+    <div id="timer" class="timer"></div>
+
+</div>
+
+<script>
+const apps = [
+"Текстовый редактор","Markdown-редактор","Онлайн-блокнот","Дневник","Менеджер документов",
+"Todo List","Планировщик дня","Календарь","Трекер привычек","Pomodoro Timer",
+"Канбан-доска","Калькулятор расходов","Домашняя бухгалтерия","Кредитный калькулятор",
+"Конвертер валют","Калькулятор скидок","Инженерный калькулятор","Конвертер единиц",
+"Калькулятор процентов","Калькулятор ИМТ","Paint","Фоторедактор","Обрезка изображений",
+"Файловый менеджер","PDF Viewer","Менеджер загрузок","Погодное приложение","RSS Reader",
+"Новостная лента","Переводчик","Электронный дневник","Генератор тестов",
+"Калькулятор оценок","Таблица посещаемости","Метроном","Таймер","Секундомер",
+"Будильник","Список покупок","Генератор паролей","Менеджер паролей","Шифратор текста"
+];
+
+let currentTimer = null;
+let secondsLeft = 0;
+
+function random(arr){ 
+    return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function generateOrder() {
+    const app = random(apps);
+    const difficulty = Math.ceil(Math.random()*5);
+    const budget = difficulty * 1500;
+    const time = difficulty * 20;
+
+    secondsLeft = time * 60;
+
+    const orderHTML = `
+        <h2>📄 Заказ от клиента</h2>
+        <p><b>Клиент:</b> Школа №${Math.ceil(Math.random()*50)}</p>
+        <p><b>Проект:</b> ${app}</p>
+
+        <p><b>Описание:</b> Нужно разработать приложение "${app}" с базовым функционалом.</p>
+
+        <p><b>Требования:</b></p>
+        <ul>
+            <li>Рабочий интерфейс</li>
+            <li>Сохранение данных (локально)</li>
+            <li>Понятный дизайн</li>
+        </ul>
+
+        <p><b>Дополнительно:</b> адаптивность, простая логика</p>
+
+        <div class="row">
+            <span class="badge">💰 ${budget} ₽</span>
+            <span class="badge">⭐⭐⭐${"⭐".repeat(difficulty-2)}</span>
+            <span class="badge">⏱ ${time} мин</span>
+        </div>
+
+        <br>
+        <button class="btn" onclick="acceptOrder()">✅ Принять заказ</button>
+    `;
+
+    document.getElementById("order").style.display = "block";
+    document.getElementById("order").innerHTML = orderHTML;
+}
+
+function acceptOrder() {
+    clearInterval(currentTimer);
+
+    currentTimer = setInterval(() => {
+        if (secondsLeft <= 0) {
+            clearInterval(currentTimer);
+            document.getElementById("timer").innerHTML = "⏰ Время вышло! Заказ должен быть готов.";
+            return;
+        }
+
+        let m = Math.floor(secondsLeft / 60);
+        let s = secondsLeft % 60;
+
+        document.getElementById("timer").innerHTML =
+            `⏳ Время работы: ${m}:${s.toString().padStart(2,'0')}`;
+
+        secondsLeft--;
+    }, 1000);
+}
+</script>
+
+</body>
+</html>

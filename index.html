@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Фриланс-симулятор — Заказы от клиентов</title>
+<title>Фриланс-симулятор разработчика</title>
 <style>
     body {
         margin: 0;
@@ -56,24 +56,10 @@
         font-weight: bold;
     }
 
-    .btn {
-        background: #22c55e;
-        color: black;
-    }
+    .btn { background: #22c55e; color: black; }
+    .btn2 { background: #3b82f6; color: white; }
 
-    .btn2 {
-        background: #3b82f6;
-        color: white;
-    }
-
-    .btn3 {
-        background: #ef4444;
-        color: white;
-    }
-
-    ul {
-        margin: 10px 0;
-    }
+    ul { margin: 10px 0; }
 
     .timer {
         font-size: 18px;
@@ -111,20 +97,52 @@ const apps = [
 "Будильник","Список покупок","Генератор паролей","Менеджер паролей","Шифратор текста"
 ];
 
+const requirementPool = [
+"Поиск по данным",
+"Фильтрация и сортировка",
+"Сохранение данных в localStorage",
+"Экспорт данных в JSON или CSV",
+"Импорт данных из файла",
+"Темная и светлая тема",
+"Интерактивные анимации интерфейса",
+"Drag & Drop элементы",
+"Графики и визуализация данных",
+"Уведомления (toast / alerts)",
+"История действий пользователя",
+"Редактирование данных в реальном времени",
+"Автосохранение",
+"Горячие клавиши",
+"Система тегов",
+"Группировка элементов",
+"Undo / Redo (отмена действий)",
+"Офлайн-режим",
+"Валидация вводимых данных",
+"Адаптивный интерфейс под мобильные устройства"
+];
+
 let currentTimer = null;
 let secondsLeft = 0;
 
-function random(arr){ 
+function random(arr){
     return arr[Math.floor(Math.random()*arr.length)];
 }
 
+function getRandomRequirements() {
+    let count = 3 + Math.floor(Math.random() * 3);
+    let shuffled = [...requirementPool].sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, count);
+}
+
 function generateOrder() {
+
     const app = random(apps);
     const difficulty = Math.ceil(Math.random()*5);
     const budget = difficulty * 1500;
     const time = difficulty * 20;
 
     secondsLeft = time * 60;
+
+    const requirements = getRandomRequirements();
 
     const orderHTML = `
         <h2>📄 Заказ от клиента</h2>
@@ -133,14 +151,10 @@ function generateOrder() {
 
         <p><b>Описание:</b> Нужно разработать приложение "${app}" с базовым функционалом.</p>
 
-        <p><b>Требования:</b></p>
+        <p><b>Требования клиента:</b></p>
         <ul>
-            <li>Рабочий интерфейс</li>
-            <li>Сохранение данных (локально)</li>
-            <li>Понятный дизайн</li>
+            ${requirements.map(r => `<li>${r}</li>`).join("")}
         </ul>
-
-        <p><b>Дополнительно:</b> адаптивность, простая логика</p>
 
         <div class="row">
             <span class="badge">💰 ${budget} ₽</span>
@@ -162,7 +176,8 @@ function acceptOrder() {
     currentTimer = setInterval(() => {
         if (secondsLeft <= 0) {
             clearInterval(currentTimer);
-            document.getElementById("timer").innerHTML = "⏰ Время вышло! Заказ должен быть готов.";
+            document.getElementById("timer").innerHTML =
+                "⏰ Время вышло! Заказ должен быть готов.";
             return;
         }
 
